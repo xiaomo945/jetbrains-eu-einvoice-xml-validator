@@ -1,0 +1,76 @@
+<idea-plugin>
+    <id>com.tryouraitools.eu-einvoice-xml-validator</id>
+    <name>EU E-Invoice &amp; XRechnung XML Validator</name>
+    <version>1.0.0</version>
+    <vendor email="support@tryouraitools.com" url="https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=einvoice_jb">Flying Hippo Tech</vendor>
+
+    <description><![CDATA[
+        <p><b>Validate German XRechnung 3.0, ZUGFeRD, Peppol BIS 3.0 &amp; EN 16931 (UBL 2.1 / CII) XML invoices directly inside IntelliJ IDEA, PyCharm, WebStorm, GoLand, PhpStorm, and Rider ahead of the Jan 1, 2027 Germany &sect; 14 UStG E-Rechnung mandate.</b></p>
+        <p><b>Company card friendly:</b> Instant PDF/VAT receipt via Creem for 60-second expense reimbursement.</p>
+
+        <h3>Free Local Zero-Upload Validator ($0)</h3>
+        <ul>
+            <li><b>EN 16931 &amp; XRechnung 3.0 Core Rules</b>: verifies mandatory BT-1 Invoice ID, BT-2 Issue Date, BT-5 Currency, Leitweg-ID (<code>BR-DE-15</code>), and Seller Telephone (<code>BR-DE-6</code>).</li>
+            <li><b>German Tax &amp; Rounding Guard</b>: catches German Steuernummer misfiled in the <code>VAT</code> scheme instead of <code>FC</code> (<code>BR-CO-09</code>) and verifies <code>TaxExclusiveAmount + TaxAmount = TaxInclusiveAmount</code> (<code>BR-CO-15</code>).</li>
+            <li><b>ISO 13616 Mod-97 IBAN Checksum</b>: detects mistyped SEPA bank IBANs before export to DATEV or Peppol access points.</li>
+            <li><b>100% Local Zero-Upload</b>: zero client invoice XML leaves your IDE during local validation.</li>
+        </ul>
+
+        <h3>Optional Live EN 16931 / KoSIT API &amp; SARIF Export</h3>
+        <ul>
+            <li><b>Free Live Edge Checks</b>: 3 free daily live EN 16931 / XRechnung 3.0 API checks via <code>https://einvoice-api.tryouraitools.com</code> (explicit opt-in, zero signup, RAM-only DSGVO zero-PII).</li>
+            <li><b>30-Day Starter Pass ($9 one-time for 30 days, no auto-renew)</b>: 1,000 live API validations via instant <code>ch_...</code> checkout ID activation stored in JetBrains <code>PasswordSafe</code>.</li>
+            <li><b>Starter Pro ($49/mo)</b>: 10,000 live validations/mo + CI/CD SARIF 2.1.0 &amp; Markdown audit reports.</li>
+        </ul>
+
+        <p><a href="https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL">Get $9 Starter Pass (30d, 1,000 checks)</a> |
+           <a href="https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2">Starter Pro ($49/mo, 10,000 checks)</a> |
+           <a href="https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=einvoice_jb">DE 2027 E-Rechnung Guide</a></p>
+        <p><a href="https://tryouraitools.com/privacy">Privacy Policy</a></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>Initial JetBrains Marketplace release tailored for DACH/EU Java, Kotlin, ERP, and e-commerce teams preparing for the Jan 1, 2027 &sect; 14 UStG mandate.</li>
+            <li>Includes zero-upload local UBL 2.1 / CII validator (BR-DE-6, BR-DE-15, BR-CO-09, BR-CO-15, ISO 13616 Mod-97 IBAN), SARIF 2.1.0 export, optional live EN 16931 API check, PasswordSafe key activation, and 1-click Copy Manager Expense Note.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="EU E-Invoice Guard"
+                    anchor="right"
+                    factoryClass="com.tryouraitools.einvoice.EinvoiceToolWindowFactory"/>
+        <notificationGroup id="EU E-Invoice Guard" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="com.tryouraitools.einvoice.ToolsGroup"
+               text="EU E-Invoice &amp; XRechnung Validator"
+               description="Validate EN 16931, German XRechnung 3.0, ZUGFeRD &amp; Peppol BIS 3.0 XML invoices"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="com.tryouraitools.einvoice.ScanLocal"
+                    class="com.tryouraitools.einvoice.ScanLocalAction"
+                    text="Validate Project XML Invoices Locally (Free Zero-Upload)"
+                    description="Offline EN 16931 / XRechnung 3.0 / Mod-97 IBAN / BR-CO-15 validation"/>
+            <action id="com.tryouraitools.einvoice.VerifyLive"
+                    class="com.tryouraitools.einvoice.VerifyLiveAction"
+                    text="Verify Active XML via Live EN 16931 API (3 Free/Day)"
+                    description="Explicit opt-in live validation against einvoice-api.tryouraitools.com"/>
+            <action id="com.tryouraitools.einvoice.ExportSarif"
+                    class="com.tryouraitools.einvoice.ExportSarifAction"
+                    text="Export SARIF 2.1.0 &amp; Compliance Report"
+                    description="Write .einvoice-validator/report.sarif.json and compliance-report.md"/>
+            <action id="com.tryouraitools.einvoice.ActivateKey"
+                    class="com.tryouraitools.einvoice.ActivateKeyAction"
+                    text="Activate $9 Starter Pass (Paste ch_... Checkout ID)"
+                    description="Claim and store your Bearer API key in JetBrains PasswordSafe"/>
+            <action id="com.tryouraitools.einvoice.CopyExpenseNote"
+                    class="com.tryouraitools.einvoice.CopyExpenseNoteAction"
+                    text="Copy 60s Manager Expense Note (PDF/VAT Receipt)"
+                    description="Copy company-card reimbursement note with Creem PDF/VAT invoice links"/>
+        </group>
+    </actions>
+</idea-plugin>

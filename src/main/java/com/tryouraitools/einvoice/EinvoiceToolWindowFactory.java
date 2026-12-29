@@ -67,7 +67,7 @@ public final class EinvoiceToolWindowFactory implements ToolWindowFactory, DumbA
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 4));
         buttons.add(makeActionButton(project, "Scan Project XML (Free)", "com.tryouraitools.einvoice.ScanLocal"));
-        buttons.add(makeActionButton(project, "Verify Live API (3/Day)", "com.tryouraitools.einvoice.VerifyLive"));
+        buttons.add(makeActionButton(project, "Verify Live (2/day IP)", "com.tryouraitools.einvoice.VerifyLive"));
         buttons.add(makeActionButton(project, "Export SARIF", "com.tryouraitools.einvoice.ExportSarif"));
         buttons.add(makeActionButton(project, "Activate $9 Pass", "com.tryouraitools.einvoice.ActivateKey"));
         buttons.add(makeActionButton(project, "Copy Expense Note", "com.tryouraitools.einvoice.CopyExpenseNote"));
@@ -92,9 +92,9 @@ public final class EinvoiceToolWindowFactory implements ToolWindowFactory, DumbA
                 "  - BR-DE-15 Leitweg-ID & BR-DE-6 Seller Telephone\n" +
                 "  - BR-CO-09 Steuernummer (FC) vs EU VAT ID\n" +
                 "  - ISO 13616 Mod-97 IBAN checksum & BR-CO-15 tax math\n\n" +
-                "Optional live check (3 free/day, RAM-only DSGVO zero-PII):\n" +
-                "  - Calls https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931\n" +
-                "  - Need 1,000 checks? $9 30-Day Starter Pass (no auto-renew, instant Creem PDF/VAT receipt)."
+                "Optional live hosted preflight (2 free calls/day per IP; use synthetic test data only):\n" +
+                "  - Calls https://einvoice-api.tryouraitools.com/v1/validate/peppol-en16931 (also supports KSeF FA(3))\n" +
+                "  - Need more? $9 one-time 30d Solo Pass (1,000 calls) or $49 one-time 90d Team Pass (15,000 calls, zero auto-renew, shared across 5 gateways)."
         );
         OUTPUT_BY_PROJECT.put(project, output);
 

@@ -47,19 +47,19 @@ public final class VerifyLiveAction extends AnAction implements DumbAware {
                         if (live.quotaExceeded) {
                             EinvoiceToolWindowFactory.updateResults(
                                     project,
-                                    "Free daily limit (3/day) reached. Unlock 1,000 checks for $9 (30d, no auto-renew).",
+                                    "Hosted call limit reached (free tier shares 2 calls/day per IP). Local validation stays free.",
                                     live.body
                             );
                             int choice = Messages.showDialog(
                                     project,
-                                    "Free daily EN 16931 API sandbox quota (3/day) reached.\nUnlock 1,000 live checks for 30 days with the $9 Starter Pass (no auto-renew, instant PDF/VAT receipt via Creem).",
-                                    "EU E-Invoice Validator - Upgrade to $9 Starter Pass",
-                                    new String[]{"Get $9 Starter Pass", "DE 2027 Guide", "Close"},
+                                    "Free calls unavailable for this IP (2 free calls/day per IP), or your paid key quota is limited.\nUnlock 1,000 live calls ($9 one-time 30d Solo Pass) or 15,000 calls ($49 one-time 90d Team Pass, zero auto-renew, Creem PDF/VAT receipt).",
+                                    "EU E-Invoice Validator - Hosted Call Limit",
+                                    new String[]{"Get $9 Solo Pass (30d)", "Get $49 Team Pass (90d)", "Close"},
                                     0,
                                     Messages.getInformationIcon()
                             );
                             if (choice == 0) BrowserUtil.browse(EinvoiceXmlValidator.STARTER_PASS_9_URL);
-                            else if (choice == 1) BrowserUtil.browse(EinvoiceXmlValidator.DE_GUIDE_URL);
+                            else if (choice == 1) BrowserUtil.browse(EinvoiceXmlValidator.TEAM_PASS_49_URL);
                             return;
                         }
                         String rem = live.remainingHeader.isEmpty() ? "" : (" | Remaining: " + live.remainingHeader);

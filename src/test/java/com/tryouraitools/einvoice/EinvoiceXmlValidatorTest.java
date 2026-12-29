@@ -84,7 +84,9 @@ class EinvoiceXmlValidatorTest {
         String sarif = EinvoiceXmlValidator.buildSarifJson(res);
         assertTrue(sarif.contains("\"version\": \"2.1.0\""));
         String md = EinvoiceXmlValidator.buildMarkdownReport(res);
-        assertTrue(md.contains("prod_2yrRHr0OZdowtBmDmryynL"));
+        assertTrue(md.contains("prod_34dKCEf27Tx4xWTisGufUx"));
+        assertTrue(md.contains("prod_1CENIyBiLdpYRZkObnGTce"));
+        assertFalse(md.contains("prod_7O6FEwgIIW0GwdAYcWuif2"));
         assertFalse(md.toLowerCase().contains("useaitools" + ".me"));
         assertEquals("ch_live_987654321", EinvoiceApiClient.extractCheckoutId("https://einvoice-api.tryouraitools.com/claim?checkout_id=ch_live_987654321"));
     }

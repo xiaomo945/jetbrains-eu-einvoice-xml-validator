@@ -21,11 +21,11 @@ public final class EinvoiceXmlValidator {
 
     public static final String DE_GUIDE_URL = "https://einvoice-api.tryouraitools.com/de-erechnung-2027/?utm_source=jetbrains&utm_medium=marketplace&utm_campaign=einvoice_jb";
     public static final String WEB_TOOL_URL = "https://tryouraitools.com/tools/peppol-en16931-xml-validator/?utm_source=jetbrains&utm_medium=marketplace&utm_campaign=einvoice_jb";
-    public static final String STARTER_PASS_9_URL = "https://www.creem.io/product/prod_2yrRHr0OZdowtBmDmryynL";
-    public static final String PRO_MONTHLY_49_URL = "https://www.creem.io/product/prod_7O6FEwgIIW0GwdAYcWuif2";
+    public static final String STARTER_PASS_9_URL = "https://www.creem.io/product/prod_34dKCEf27Tx4xWTisGufUx";
+    public static final String TEAM_PASS_49_URL = "https://www.creem.io/product/prod_1CENIyBiLdpYRZkObnGTce";
     public static final String MANAGER_EXPENSE_NOTE =
-            "Quick compliance request: Ahead of the Jan 1, 2027 German E-Rechnung mandate (Sec. 14 UStG), I am using EU E-Invoice & XRechnung XML Validator inside IntelliJ IDEA to verify EN 16931 / XRechnung 3.0 XML before release. " +
-            "Can I expense the $9/30d Starter Pass (1,000 live EN 16931 checks, no auto-renew: " + STARTER_PASS_9_URL + ") or $49/mo Starter Pro (" + PRO_MONTHLY_49_URL + ")? " +
+            "Quick compliance request: Ahead of the Jan 1, 2027 German E-Rechnung mandate (Sec. 14 UStG), I am using EU E-Invoice & XRechnung XML Validator inside IntelliJ IDEA to verify EN 16931 / XRechnung 3.0 & KSeF FA(3) XML before release. " +
+            "Can I expense the $9 one-time 30d Solo Pass (1,000 live calls, zero auto-renew: " + STARTER_PASS_9_URL + ") or $49 one-time 90d Team Pass (up to 5 devs, 15,000 calls, zero auto-renew, shared across 5 gateways: " + TEAM_PASS_49_URL + ")? " +
             "Instant PDF/VAT receipt via Creem included.";
 
     private static final Set<String> IGNORED_DIRS = Set.of(
@@ -262,8 +262,8 @@ public final class EinvoiceXmlValidator {
         }
         sb.append("\n---\n");
         sb.append("- **Germany 2027 E-Rechnung Guide & Live Sandbox**: ").append(DE_GUIDE_URL).append("\n");
-        sb.append("- **30-Day Starter Pass ($9 one-time, 1,000 live checks, instant PDF/VAT receipt)**: ").append(STARTER_PASS_9_URL).append("\n");
-        sb.append("- **Starter Pro ($49/mo, 10,000 live checks/mo)**: ").append(PRO_MONTHLY_49_URL).append("\n");
+        sb.append("- **30-Day Solo Pass ($9 one-time, 1,000 live calls, zero auto-renew, instant PDF/VAT receipt)**: ").append(STARTER_PASS_9_URL).append("\n");
+        sb.append("- **90-Day Team Pass ($49 one-time, up to 5 devs, 15,000 live calls, zero auto-renew)**: ").append(TEAM_PASS_49_URL).append("\n");
         return sb.toString();
     }
 

@@ -12,3 +12,8 @@ Validate **German XRechnung 3.0.2, ZUGFeRD 2.3, Peppol BIS 3.0, Poland KSeF FA(3
 ```bash
 gradle test buildPlugin verifyPlugin
 ```
+
+## Companion IDE Editions
+
+- **VS Code Marketplace**: [Install flyinghippo.eu-einvoice-xml-validator](https://marketplace.visualstudio.com/items?itemName=flyinghippo.eu-einvoice-xml-validator)
+- **Open VSX (Cursor / Windsurf / VSCodium)**: [Install flyinghippo.eu-einvoice-xml-validator](https://open-vsx.org/extension/flyinghippo/eu-einvoice-xml-validator)
